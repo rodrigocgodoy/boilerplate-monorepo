@@ -106,7 +106,9 @@ jobs:
 
   e2e:
     name: E2E (Playwright)
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.60 has no browser build for the newer image that
+    # `ubuntu-latest` now points to, so the install step fails there.
+    runs-on: ubuntu-24.04
     # Postgres para o E2E do caminho crítico (`auth-flow.spec.ts`): ele sobe a
     # API de verdade contra este banco e faz cadastro → dashboard sem mock.
     # Aqui o banco é um serviço do runner, então não usamos o
